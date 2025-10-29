@@ -1,0 +1,865 @@
+/* Reset dan Base Styles */
+/*
+    Catatan Umum:
+    - File ini menjadi pusat (single source of truth) untuk seluruh tema/UI.
+    - Gunakan variabel CSS di bawah ini untuk konsistensi warna, radius, spacing, dan shadow.
+    - Setiap blok komponen memiliki komentar penjelas agar mudah dikelola.
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f8f9fa;
+}
+
+/* Variabel Tema (gunakan ini sebagai acuan utama warna/spacing/typografi) */
+:root {
+  /* Warna dasar */
+  --color-bg: #f8f9fa; /* Latar belakang aplikasi */
+  --color-text: #333333; /* Teks utama */
+  --color-surface: #ffffff; /* Permukaan kartu/panel */
+  --color-border: #ecf0f1; /* Garis pemisah/tepi */
+
+  /* Palet status */
+  --color-primary: #3498db; /* Aksi utama / link */
+  --color-secondary: #95a5a6; /* Aksi sekunder */
+  --color-success: #2ecc71; /* Sukses */
+  --color-warning: #f39c12; /* Peringatan / edit */
+  --color-danger: #e74c3c; /* Bahaya / hapus */
+  --color-info: #17a2b8; /* Informasi */
+  --color-dark: #2c3e50; /* Header/nav gelap */
+  --color-muted: #7f8c8d; /* Teks tersubordinasi */
+
+  /* Radius & Elevasi */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+  /* Spacing skala (rem) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+}
+
+/* Penyeragaman warna dasar body agar mengikuti variabel */
+body {
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+/* Container layout umum untuk membatasi lebar konten */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Navbar */
+/*
+    .navbar: bar navigasi utama di bagian atas
+    .nav-container: pembungkus isi navbar (logo + menu)
+    .nav-menu a: tautan menu di navbar
+*/
+.navbar {
+  background-color: var(--color-dark);
+  color: white;
+  padding: 1rem 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.nav-menu a {
+  color: white;
+  text-decoration: none;
+  margin-left: 2rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+
+.nav-menu a:hover {
+  background-color: #34495e; /* Nav hover tetap sedikit berbeda dari var --color-dark */
+}
+
+/* Auth Pages */
+/*
+    .auth-container: latar halaman login/register dengan gradien
+    .auth-form: kartu form autentikasi
+*/
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.auth-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-form h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #2c3e50;
+}
+
+/* Forms */
+/*
+    .form-group: pembungkus setiap input/label
+    Input/textarea/select: gaya seragam untuk field
+*/
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Buttons */
+/*
+  .btn: tombol dasar
+  Variasi warna: .btn-primary, .btn-secondary, .btn-edit, .btn-delete, .btn-info
+  .btn-like: tombol suka (khusus fitur like)
+*/
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast, #ffffff);
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s;
+}
+
+.btn:hover {
+  background-color: #2980b9; /* hover primary */
+}
+
+.btn-primary {
+  background-color: var(--color-success);
+}
+
+.btn-primary:hover {
+  background-color: #27ae60;
+}
+
+.btn-edit {
+  background-color: var(--color-warning);
+}
+
+.btn-edit:hover {
+  background-color: #e67e22;
+}
+
+.btn-delete {
+  background-color: var(--color-danger);
+}
+
+.btn-delete:hover {
+  background-color: #c0392b;
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+}
+
+.btn-secondary:hover {
+  background-color: #7f8c8d;
+}
+
+/* Tombol suka (like) dengan state .liked */
+.btn-like {
+  background: none;
+  border: 1px solid var(--color-danger);
+  color: var(--color-danger);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-like.liked {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.btn-like:hover {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+/* Page Header */
+/*
+    .page-header: judul halaman + aksi di sebelahnya
+*/
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: var(--space-6) 0;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.page-header h1 {
+  color: #2c3e50;
+}
+
+/* Books Grid */
+/*
+    .books-grid: grid untuk kartu buku
+    .book-card: kartu individual buku
+    .book-cover(.placeholder): gambar cover atau placeholder
+*/
+.books-grid {
+  display: grid;
+  /* 4 kartu per baris pada layar lebar */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.book-card {
+  background: white;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.book-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.book-cover {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.book-cover.placeholder {
+  background-color: #bdc3c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7f8c8d;
+  font-weight: bold;
+}
+
+.book-info {
+  padding: 1.5rem;
+}
+
+.book-info h3 {
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+.book-author,
+.book-year,
+.book-uploader {
+  color: #7f8c8d;
+  margin-bottom: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.book-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.like-form {
+  margin: 0;
+}
+
+/* Book Detail */
+/*
+    .book-detail: kontainer detail buku
+    .book-header: layout cover besar + info
+*/
+.book-detail {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  margin: 2rem 0;
+}
+
+.book-header {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.book-cover-large {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.book-cover-large.placeholder {
+  background-color: #bdc3c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7f8c8d;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.book-info h1 {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.book-description {
+  margin: 1.5rem 0;
+}
+
+.book-description h3 {
+  color: #2c3e50;
+  margin-bottom: 0.5rem;
+}
+
+/* Comments */
+/*
+    .comments-section: area komentar
+    .comment(.header/.date): item komentar dan headernya
+*/
+.comments-section {
+  border-top: 1px solid #ecf0f1;
+  padding-top: 2rem;
+}
+
+.comment-form {
+  margin-bottom: 2rem;
+}
+
+.comment-form textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.comment {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.comment-date {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+/* Tables */
+/*
+    .table-container: pembungkus tabel dengan shadow
+    .data-table: tabel data generik
+*/
+.table-container {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  margin: 2rem 0;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.data-table th {
+  background-color: #34495e;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.data-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+.table-cover {
+  width: 50px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.table-cover.placeholder {
+  background-color: #bdc3c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7f8c8d;
+  font-size: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.inline-form {
+  display: inline;
+}
+
+/* Role Badges */
+/*
+  .role-badge: lencana role kecil
+  Variasi: .role-badge.admin, .role-badge.user
+*/
+.role-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.role-badge.admin {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.role-badge.user {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Profile */
+/*
+    .profile-container / .profile-form: halaman profil user
+*/
+.profile-container {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  /* Tengah-kan kartu profil */
+  margin: 2rem auto;
+  max-width: 600px;
+}
+
+.profile-form {
+  margin-top: 1rem;
+}
+
+/* Empty State */
+/*
+    .empty-state: tampilan kosong (mis. belum ada buku disukai)
+*/
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.empty-state p {
+  color: #7f8c8d;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+/* Messages */
+/*
+  .error / .success / .warning: alert pesan status
+*/
+.error {
+  background-color: var(--color-danger);
+  color: #ffffff;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.success {
+  background-color: var(--color-success);
+  color: #ffffff;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+/* Form Containers */
+/*
+    .form-container: panel form umum
+    .book-form: form khusus buku
+*/
+.form-container {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  margin: 2rem 0;
+  max-width: 600px;
+}
+
+.book-form {
+  margin-top: 1rem;
+}
+
+.current-cover {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.cover-preview {
+  max-width: 200px;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+/* Responsive Design */
+/*
+    Breakpoint <= 768px untuk mobile/tablet kecil
+*/
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .nav-menu a {
+    margin: 0;
+  }
+
+  .books-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-header {
+    grid-template-columns: 1fr;
+  }
+
+  .book-cover-large {
+    height: 300px;
+  }
+
+  .page-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .data-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Breakpoints tambahan untuk grid buku */
+@media (max-width: 1200px) {
+  .books-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 992px) {
+  .books-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Pagination */
+/*
+  .pagination: navigasi halaman di bawah grid buku
+*/
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-6) 0;
+}
+
+.pagination a,
+.pagination span {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--color-border);
+  background: #fff;
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+}
+
+.pagination a:hover {
+  background: #f2f2f2;
+}
+.pagination .active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* User Detail Styles */
+/*
+    Halaman detail user dan statistik
+*/
+.user-detail-container {
+  background: white;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin: 2rem 0;
+}
+
+.user-profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.user-info-card,
+.user-stats-card {
+  background: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #3498db;
+}
+
+.user-stats-card {
+  border-left-color: #2ecc71;
+}
+
+.info-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.info-group:last-child {
+  border-bottom: none;
+}
+
+.info-group label {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 1rem;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #3498db;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  color: #7f8c8d;
+  font-size: 0.9rem;
+}
+
+.user-books-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.books-grid.compact {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.books-grid.compact .book-card {
+  margin-bottom: 0;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.view-all {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.edit-profile-section {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.user-link {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.user-link:hover {
+  text-decoration: underline;
+}
+
+/* Tombol info (warna biru cyan) */
+.btn-info {
+  background-color: var(--color-info);
+}
+.btn-info:hover {
+  background-color: #138496;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.warning {
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  color: #856404;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Compact book cards for user detail */
+.books-grid.compact .book-cover {
+  height: 150px;
+}
+
+.books-grid.compact .book-info h3 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.books-grid.compact .book-author,
+.books-grid.compact .book-likes {
+  font-size: 0.8rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Responsive design for user detail */
+@media (max-width: 768px) {
+  .user-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .header-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
